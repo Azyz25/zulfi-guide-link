@@ -15,6 +15,7 @@
     too_large: 'الحجم كبير', exists: 'موجود من قبل', EMAIL_NOT_FOUND: 'البريد أو كلمة السر غير صحيحة', INVALID_PASSWORD: 'البريد أو كلمة السر غير صحيحة',
     INVALID_LOGIN_CREDENTIALS: 'البريد أو كلمة السر غير صحيحة', USER_DISABLED: 'الحساب موقوف', TOO_MANY_ATTEMPTS_TRY_LATER: 'محاولات كثيرة، انتظر قليلاً',
     not_admin: 'هذا الحساب ليس من الإدارة',
+    bad_request: 'الطلب غير مقبول',
   };
   function errText(e) { var c = String((e && e.message) || e || ''); return ERR[c.split(' ')[0]] || 'تعذّر تنفيذ الطلب (' + c.slice(0, 60) + ')'; }
 
@@ -141,7 +142,7 @@
     setInterval(function () { if (S.rt && Date.now() - last > IDLE) { signOut(); location.reload(); } }, 60000);
   }
 
-  var api = { PRIVATE: PRIVATE, privateImage: privateImage, reset: function () { cache = {}; }, h: h, add: add, ar: ar, ms: ms, date: date, safeUrl: safeUrl, errText: errText, S: S, signIn: signIn, signOut: signOut, token: token, call: call, load: load, write: write, newId: newId, NOW: NOW, audit: audit, toast: toast };
+  var api = { ERR: ERR, PRIVATE: PRIVATE, privateImage: privateImage, reset: function () { cache = {}; }, h: h, add: add, ar: ar, ms: ms, date: date, safeUrl: safeUrl, errText: errText, S: S, signIn: signIn, signOut: signOut, token: token, call: call, load: load, write: write, newId: newId, NOW: NOW, audit: audit, toast: toast };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.ZA = api;
 })(typeof window !== 'undefined' ? window : this);

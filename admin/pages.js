@@ -483,6 +483,27 @@
   ];
 
   var mainEl, side, seq = 0;
+
+  // أقسام لا تُنشر مع الموقع : يعطيها السيرفر لحساب الإدارة بعد الدخول، فلا يقرؤها الزائر
+  var asked = false;
+  window.ZAPanel = function (p) {
+    if (PAGES[p.key]) return;
+    PAGES[p.key] = { title: p.title, render: p.render };
+    ICONS[p.key] = p.icon;
+    NAV.forEach(function (g) { if (g[0] === p.group) g[1].push([p.key, p.title]); });
+    if (!mainEl) return;
+    shell(); render();
+  };
+  function extras() {
+    if (asked) return;
+    asked = true;
+    Z.call('/api/v1/admin/panels').then(function (j) {
+      (j.panels || []).forEach(function (code) {
+        var url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+        document.body.appendChild(h('script', { src: url }));
+      });
+    }).catch(function () { asked = false; });
+  }
   function current() { var k = location.hash.slice(1); return PAGES[k] ? k : 'home'; }
   function shell() {
     side = h('nav', { class: 'side' },
@@ -527,7 +548,7 @@
     $app.textContent = '';
     $app.appendChild(h('form', { class: 'login', onsubmit: function (e) {
       e.preventDefault(); btn.disabled = true; err.textContent = '';
-      Z.signIn(email.value, pw.value).then(function () { shell(); render(); })
+      Z.signIn(email.value, pw.value).then(function () { shell(); render(); extras(); })
         .catch(function (x) { btn.disabled = false; err.textContent = Z.errText(x); });
     } },
       h('img', { src: '/icon.png', alt: '' }), h('h1', null, 'إدارة دليل الزلفي'),
@@ -538,7 +559,7 @@
   // لا تُعرض اللوحة داخل إطار موقع آخر
   if (window.top !== window.self) { $app.textContent = ''; return; }
   window.addEventListener('hashchange', function () { closeDrawer(); render(); });
-  if (window.ADMIN_DEMO) { shell(); render(); }
-  else if (Z.S.rt) Z.token().then(function () { shell(); render(); }).catch(login);
+  if (window.ADMIN_DEMO) { shell(); render(); extras(); }
+  else if (Z.S.rt) Z.token().then(function () { shell(); render(); extras(); }).catch(login);
   else login();
 })();
