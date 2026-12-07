@@ -19,7 +19,7 @@
 محلك على الأغلب موجود في الدليل أصلاً. اطلب استلامه من التطبيق (المزيد ثم «استلام محلي»)، وبعد التحقق تصير تديره: العروض والقائمة وإحصاءات الزوار والرد على التقييمات. يمكنك إدارته من التطبيق أو من لوحة التاجر على هذا الموقع.
 
 ### ما الأقسام الموجودة في الدليل؟
-مطاعم ومقاهي ومخابز وبقالات وصيدليات وعيادات وخدمات سيارات وصحة وجمال ومحلات تسوق وإقامة وقاعات احتفالات ومقاولات وغيرها (21 تصنيفاً)، وكلها مفتوحة للبحث في الموقع والتطبيق.
+مطاعم ومقاهي ومخابز وبقالات وصيدليات وعيادات وخدمات سيارات وصحة وجمال ومحلات تسوق وإقامة وقاعات احتفالات ومقاولات وغيرها (22 تصنيفاً)، وكلها مفتوحة للبحث في الموقع والتطبيق.
 
 ### هل يعمل الدليل بدون إنترنت؟
 بعد أول تحميل يحتفظ التطبيق ببيانات الدليل على جهازك فيمكنك تصفحها حتى مع ضعف الاتصال.
@@ -38,6 +38,7 @@
 - بنوك وخدمات مالية: 30 محل (https://zulfi.azyz.site/directory/finance/)
 - ملابس وتسوق: 271 محل (https://zulfi.azyz.site/directory/shopping/)
 - إقامة وفنادق: 147 محل (https://zulfi.azyz.site/directory/stay/)
+- مخيمات: 1 محل (https://zulfi.azyz.site/directory/camps/)
 - خدمات عامة: 162 محل (https://zulfi.azyz.site/directory/services/)
 - أندية ورياضة: 12 محل (https://zulfi.azyz.site/directory/sports/)
 - قاعات احتفالات: 32 محل (https://zulfi.azyz.site/directory/halls/)
@@ -45,7 +46,7 @@
 - مغاسل وخياطة: 96 محل (https://zulfi.azyz.site/directory/laundry/)
 - مخابز وحلويات: 67 محل (https://zulfi.azyz.site/directory/bakery/)
 - تعليم وتدريب: 19 محل (https://zulfi.azyz.site/directory/education/)
-- مزارع ومشاتل ومواشي: 27 محل (https://zulfi.azyz.site/directory/farms/)
+- مزارع ومشاتل ومواشي: 26 محل (https://zulfi.azyz.site/directory/farms/)
 - عقارات ومكاتب: 9 محل (https://zulfi.azyz.site/directory/realestate/)
 - تصوير وطباعة وهدايا: 29 محل (https://zulfi.azyz.site/directory/photo/)
 - نقليات: 19 محل (https://zulfi.azyz.site/directory/transport/)
@@ -273,8 +274,8 @@
 - انتو en2 — https://zulfi.azyz.site/shop/gm_39665c0ff6f1e1/
 - او اتش OH — https://zulfi.azyz.site/shop/g_8cbc09736f80c2/
 - أورو نوك - oro nook قهوة مختصة — https://zulfi.azyz.site/shop/gm_518082c2f0dc65/
-- أويا كافية OIA Coffee — https://zulfi.azyz.site/shop/g_d0797045a98d5f/
 - أويا كافية OIA Coffee — https://zulfi.azyz.site/shop/g_7fb5643f858065/
+- أويا كافية OIA Coffee — https://zulfi.azyz.site/shop/g_d0797045a98d5f/
 - ايسكريم رؤق — https://zulfi.azyz.site/shop/gm_a6518d0146dc41/
 - بوليفارد ستي — https://zulfi.azyz.site/shop/gm_b7f6dd26d04d0d/
 - بويما قهوة مختصة | BÄUME specialty coffee — https://zulfi.azyz.site/shop/g_cf0fb1c2dacd6c/
@@ -374,8 +375,8 @@
 - واحة التفاح للعصائر الطازجة فرع 2 — https://zulfi.azyz.site/shop/gm_54dc5cdbf0d325/
 - وازو — https://zulfi.azyz.site/shop/gm_963aff3afbe69f/
 - وتر كيف — https://zulfi.azyz.site/shop/g_3a8533ea2f1fab/
-- وجار قهوة سعودية شاهي — https://zulfi.azyz.site/shop/g_1f11e400d26d4d/
 - وجار قهوة سعودية شاهي — https://zulfi.azyz.site/shop/g_04090c89492066/
+- وجار قهوة سعودية شاهي — https://zulfi.azyz.site/shop/g_1f11e400d26d4d/
 - وجار قهوة سعودية شاهي5 — https://zulfi.azyz.site/shop/gm_a42113fcebb830/
 - ورقة شاي — https://zulfi.azyz.site/shop/g_dc56cebcc1d8f9/
 - ورقة شاي فرع 2 — https://zulfi.azyz.site/shop/gm_493c6cd6e90232/
@@ -411,8 +412,8 @@
 - أسواق طيبة المركزية — https://zulfi.azyz.site/shop/g_afe2e875e013c7/
 - اسواق عالم الؤلؤة المركزية — https://zulfi.azyz.site/shop/g_413c5fdd2dfa43/
 - اسواق عالم اللؤلؤة المركزية — https://zulfi.azyz.site/shop/g_050b53cdf2d356/
-- أسواق عبدالله العثيم — https://zulfi.azyz.site/shop/g_5a897966e9a7c6/
 - أسواق عبدالله العثيم — https://zulfi.azyz.site/shop/g_3f473367322548/
+- أسواق عبدالله العثيم — https://zulfi.azyz.site/shop/g_5a897966e9a7c6/
 - أسواق علقة المركزية — https://zulfi.azyz.site/shop/gm_35bb115c7da0e8/
 - أسواق فاكهة العرين 5 — https://zulfi.azyz.site/shop/g_6f79dd5ff5a350/
 - أسواق فاكهة العرين المركزية — https://zulfi.azyz.site/shop/g_1b53228f1ca364/
@@ -733,9 +734,9 @@
 - محطة الأتوز — https://zulfi.azyz.site/shop/gm_39937e04c8b989/
 - محطة التركي — https://zulfi.azyz.site/shop/g_8838472bcc73a9/
 - محطة الثويرات — https://zulfi.azyz.site/shop/g_55c8b1ae907130/
-- محطة الدريس — https://zulfi.azyz.site/shop/g_639c3c0f113d7f/
 - محطة الدريس — https://zulfi.azyz.site/shop/g_3686c405915e94/
 - محطة الدريس — https://zulfi.azyz.site/shop/g_dress_dhiyab/
+- محطة الدريس — https://zulfi.azyz.site/shop/g_639c3c0f113d7f/
 - محطة الزنيدي — https://zulfi.azyz.site/shop/g_bb526031e597a3/
 - محطة السكران للمحروقات — https://zulfi.azyz.site/shop/g_38882d6e3adf87/
 - محطة السكيبي — https://zulfi.azyz.site/shop/g_ccfd881c1efe15/
@@ -1332,11 +1333,11 @@
 - شاليه المقصورة — https://zulfi.azyz.site/shop/gm_1c218b3185ff5f/
 - شاليه النخله — https://zulfi.azyz.site/shop/gm_dfd8f6eac4c905/
 - شاليه النخيل الزلفي — https://zulfi.azyz.site/shop/gm_ae504c7fab40d0/
+- شاليه الورود — https://zulfi.azyz.site/shop/ad1795167181371/
 - شاليه الياقوت — https://zulfi.azyz.site/shop/gm_28c157254ecc76/
 - شاليه اليرموك — https://zulfi.azyz.site/shop/gm_52911a89cd2f94/
 - شاليه امل — https://zulfi.azyz.site/shop/gm_f3c8dea5917230/
 - شاليه امي لولوه — https://zulfi.azyz.site/shop/gm_89fb7a12a2265f/
-- شاليه اوكسجين — https://zulfi.azyz.site/shop/gm_428debc1bbcb08/
 - شاليه إيفنتس EVENTS — https://zulfi.azyz.site/shop/gm_d0bb09615e0da9/
 - شاليه إيڤل VIP — https://zulfi.azyz.site/shop/gm_6ce515c0309214/
 - شاليه إيلاف — https://zulfi.azyz.site/shop/gm_77db84fe77e2b0/
@@ -1430,6 +1431,9 @@
 - منتجع وشالية الريم — https://zulfi.azyz.site/shop/gm_75d4c85b0e6fca/
 - منتجع ومربط الثمايل — https://zulfi.azyz.site/shop/gm_1178cf79f53f64/
 - منتجع ومزرعة الثويرات — https://zulfi.azyz.site/shop/gm_178324e360cfc5/
+
+### مخيمات
+- مخيم سبتمبر — https://zulfi.azyz.site/shop/ad1795169220570/
 
 ### خدمات عامة
 - ابو بدر — https://zulfi.azyz.site/shop/gm_b41ecaf2fa92b6/
@@ -1829,8 +1833,8 @@
 - مغاسل نسيم الصابون — https://zulfi.azyz.site/shop/gm_4a443e009d46f0/
 - مغسلة — https://zulfi.azyz.site/shop/gm_390cbdab0846f6/
 - مغسلة اعتمد للملابس — https://zulfi.azyz.site/shop/gm_29f40db1d8528a/
-- مغسلة الجبر — https://zulfi.azyz.site/shop/gm_a157e29aaafd88/
 - مغسلة الجبر — https://zulfi.azyz.site/shop/g_01de04b529eeae/
+- مغسلة الجبر — https://zulfi.azyz.site/shop/gm_a157e29aaafd88/
 - مغسلة الريف الجميل لغسيل وكوي الملابس — https://zulfi.azyz.site/shop/g_e1e033304c4378/
 - مغسلة السلة — https://zulfi.azyz.site/shop/gm_8f4045395d79e6/
 - مغسلة الصفوه للملابس — https://zulfi.azyz.site/shop/gm_aaf8c2d1f14b37/
@@ -1956,7 +1960,6 @@
 - مزرعة اللسابا — https://zulfi.azyz.site/shop/gm_feba1769fd2ad7/
 - مزرعة المحبة — https://zulfi.azyz.site/shop/gm_c42cb26eb9e991/
 - مزرعة تولين — https://zulfi.azyz.site/shop/gm_94ebabbdce5dc2/
-- مزرعة زليفات — https://zulfi.azyz.site/shop/gm_5bcb1b041d013c/
 - مزرعة عناد بنيدر(ونعم) — https://zulfi.azyz.site/shop/gm_801236da30f084/
 - مزرعة وإستراحة البرقا — https://zulfi.azyz.site/shop/gm_9b4afa3565104b/
 - مشاتل السّارة — https://zulfi.azyz.site/shop/gm_21961f672d1078/

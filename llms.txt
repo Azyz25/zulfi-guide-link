@@ -18,6 +18,7 @@
 - [بنوك وخدمات مالية في الزلفي](https://zulfi.azyz.site/directory/finance/): 30 محل
 - [ملابس وتسوق في الزلفي](https://zulfi.azyz.site/directory/shopping/): 271 محل
 - [إقامة وفنادق في الزلفي](https://zulfi.azyz.site/directory/stay/): 147 محل
+- [مخيمات في الزلفي](https://zulfi.azyz.site/directory/camps/): 1 محل
 - [خدمات عامة في الزلفي](https://zulfi.azyz.site/directory/services/): 162 محل
 - [أندية ورياضة في الزلفي](https://zulfi.azyz.site/directory/sports/): 12 محل
 - [قاعات احتفالات في الزلفي](https://zulfi.azyz.site/directory/halls/): 32 محل
@@ -25,7 +26,7 @@
 - [مغاسل وخياطة في الزلفي](https://zulfi.azyz.site/directory/laundry/): 96 محل
 - [مخابز وحلويات في الزلفي](https://zulfi.azyz.site/directory/bakery/): 67 محل
 - [تعليم وتدريب في الزلفي](https://zulfi.azyz.site/directory/education/): 19 محل
-- [مزارع ومشاتل ومواشي في الزلفي](https://zulfi.azyz.site/directory/farms/): 27 محل
+- [مزارع ومشاتل ومواشي في الزلفي](https://zulfi.azyz.site/directory/farms/): 26 محل
 - [عقارات ومكاتب في الزلفي](https://zulfi.azyz.site/directory/realestate/): 9 محل
 - [تصوير وطباعة وهدايا في الزلفي](https://zulfi.azyz.site/directory/photo/): 29 محل
 - [نقليات في الزلفي](https://zulfi.azyz.site/directory/transport/): 19 محل
@@ -39,8 +40,8 @@
 
 ## أمثلة على صفحات المحلات
 - [اسواق العثيم الزلفي 347](https://zulfi.azyz.site/shop/g_5afa1da21c51b4/)
-- [أسواق عبدالله العثيم](https://zulfi.azyz.site/shop/g_5a897966e9a7c6/)
 - [أسواق عبدالله العثيم](https://zulfi.azyz.site/shop/g_3f473367322548/)
+- [أسواق عبدالله العثيم](https://zulfi.azyz.site/shop/g_5a897966e9a7c6/)
 - [أشجار طويق للتمور الفاخرة](https://zulfi.azyz.site/shop/gm_8800814023b675/)
 - [النهدي](https://zulfi.azyz.site/shop/g_313f0b61f94c7e/)
 - [بترومين](https://zulfi.azyz.site/shop/g_61c48b9f26bbe8/)
