@@ -11,6 +11,7 @@
     claims: '<path d="M4 10v10h16V10"/><path d="M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/>',
     edits: '<path d="M4 20l1-4L16 5l3 3L8 19z"/>',
     submissions: '<path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9"/>',
+    orgreq: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
     support: '<path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z"/>',
     reports: '<path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/>',
     businesses: '<path d="M4 10v10h16V10"/><path d="M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M9.500 20v-5h5v5"/>',
@@ -562,7 +563,7 @@
   } };
 
   // ───── إظهار خدمات التطبيق وإخفاؤها ─────
-  var SERVICES = [['figures', 'الشخصيات'], ['landmarks', 'المعالم'], ['qa', 'اسأل الزلفي'], ['associations', 'الجمعيات'], ['qurra', 'قراء الزلفي'], ['matches', 'المباريات'], ['events', 'التقويم'], ['couriers', 'المناديب'], ['offers', 'العروض'], ['favorites', 'المفضلة'], ['claim', 'استلام محل'], ['leaderboard', 'أعلى المساهمين'], ['support', 'الدعم']];
+  var SERVICES = [['figures', 'الشخصيات'], ['landmarks', 'المعالم'], ['qa', 'اسأل الزلفي'], ['associations', 'الجمعيات'], ['qurra', 'قراء الزلفي'], ['matches', 'المباريات'], ['events', 'التقويم'], ['couriers', 'المناديب'], ['offers', 'العروض'], ['account', 'حسابي'], ['favorites', 'المفضلة'], ['claim', 'استلام محل'], ['leaderboard', 'أعلى المساهمين'], ['support', 'الدعم']];
   function configRows() {
     return Z.load('app_config').then(function (rows) { var o = {}; rows.forEach(function (r) { o[r.id] = r; }); return o; });
   }
@@ -760,9 +761,34 @@
     });
   } };
 
+  // طلبات الناس للجمعيات ولقراء الزلفي : الإدارة تراها كلها وترد باسم الجهة
+  var REQ_TYPES = { recitation: 'إضافة تلاوة', question: 'سؤال', volunteer: 'تطوع', suggestion: 'اقتراح', other: 'طلب آخر' };
+  PAGES.orgreq = { title: 'طلبات الجهات', render: function () {
+    return Z.call('/api/v1/org/requests?org=all').then(function (j) {
+      var rows = (j && j.items) || [];
+      function form(r) {
+        var reply = h('textarea', { rows: 5, maxlength: 1500 });
+        reply.value = r.reply || '';
+        var phone = r.phone ? h('p', null, 'الجوال : ' + r.phone) : null;
+        var box = h('div', null,
+          h('p', { class: 'muted' }, (r.orgName || r.org) + ' ، ' + (REQ_TYPES[r.type] || r.type) + ' ، ' + Z.date(r.at)),
+          h('p', null, r.name));
+        if (phone) box.appendChild(phone);
+        [h('p', null, r.text), fieldOf('الرد (يصل صاحب الطلب داخل التطبيق)', reply),
+          h('div', { class: 'actions' },
+            act('إرسال الرد', '', function (b) { run(b, function () { return Z.call('/api/v1/org/reply', { id: r.id, reply: reply.value.trim() }); }, 'انرسل', 'رد على طلب «' + (r.orgName || r.org) + '»'); }),
+            act('حذف', 'd', function (b) { if (confirm('حذف الطلب نهائياً ؟')) run(b, function () { return Z.call('/api/v1/org/reply', { id: r.id, remove: true }); }, 'انحذف', 'حذف طلب «' + (r.orgName || r.org) + '»'); }))
+        ].forEach(function (n) { Z.add(box, n); });
+        return box;
+      }
+      return table(rows, [['الجهة', function (r) { return r.orgName || r.org; }], ['النوع', function (r) { return REQ_TYPES[r.type] || r.type; }], ['المرسل', function (r) { return r.name; }], ['الحالة', function (r) { return r.status === 'done' ? 'تم' : 'جديد'; }], ['التاريخ', function (r) { return Z.date(r.at); }]],
+        { search: ['name', 'text', 'orgName'], open: function (r) { drawer(r.name, form(r)); } });
+    });
+  } };
+
   var NAV = [
     ['', [['home', 'الرئيسية']]],
-    ['الوارد', [['claims', 'استلام المحلات'], ['edits', 'تعديلات المحلات'], ['submissions', 'المساهمات'], ['support', 'رسائل الدعم'], ['reports', 'البلاغات']]],
+    ['الوارد', [['claims', 'استلام المحلات'], ['edits', 'تعديلات المحلات'], ['submissions', 'المساهمات'], ['support', 'رسائل الدعم'], ['orgreq', 'طلبات الجهات'], ['reports', 'البلاغات']]],
     ['المحتوى', [['businesses', 'المحلات'], ['landmarks', 'المعالم'], ['figures', 'الشخصيات'], ['events', 'الفعاليات'], ['matches', 'المباريات'], ['questions', 'الأسئلة'], ['ads', 'الحراج'], ['couriers', 'المناديب'], ['associations', 'الجمعيات'], ['sections', 'أقسام الخدمات'], ['services', 'خدمات التطبيق'], ['rashed', 'راشد'], ['memories', 'الذاكرة'], ['banners', 'البنرات']]],
     ['التواصل', [['notify', 'الإشعارات']]],
     ['النظام', [['users', 'الحسابات'], ['errors', 'الأخطاء'], ['audit', 'سجل العمليات'], ['trash', 'المحذوفات']]],
