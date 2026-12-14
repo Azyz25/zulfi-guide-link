@@ -15,7 +15,7 @@
     too_large: 'الحجم كبير', exists: 'موجود من قبل', EMAIL_NOT_FOUND: 'البريد أو كلمة السر غير صحيحة', INVALID_PASSWORD: 'البريد أو كلمة السر غير صحيحة',
     INVALID_LOGIN_CREDENTIALS: 'البريد أو كلمة السر غير صحيحة', USER_DISABLED: 'الحساب موقوف', TOO_MANY_ATTEMPTS_TRY_LATER: 'محاولات كثيرة، انتظر قليلاً',
     not_admin: 'هذا الحساب ليس من الإدارة',
-    bad_request: 'الطلب غير مقبول',
+    bad_request: 'الطلب غير مقبول', EMAIL_EXISTS: 'البريد مسجّل من قبل', WEAK_PASSWORD: 'كلمة السر ضعيفة',
   };
   function errText(e) { var c = String((e && e.message) || e || ''); return ERR[c.split(' ')[0]] || 'تعذّر تنفيذ الطلب (' + c.slice(0, 60) + ')'; }
 
@@ -94,6 +94,17 @@
     });
   }
 
+  function put(path, body) {
+    if (root.ADMIN_DEMO) return root.ADMIN_DEMO(path, body);
+    return token().then(function (t) { return fetch(API + path, { method: 'PUT', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'http_' + r.status); return j; }); });
+  }
+  // حساب موظف جديد : تسجيل منفصل لا يمس جلسة المشرف
+  function createAccount(email, pw) {
+    return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, password: pw, returnSecureToken: false }) })
+      .then(function (r) { return r.json(); }).then(function (j) { if (j.error) throw new Error(j.error.message); return j.localId; });
+  }
+
   var PRIVATE = /^https:\/\/up\.azyz\.site\/p\/[a-f0-9]{32}$/;
   function privateImage(url) {
     return token().then(function (t) { return fetch(url, { headers: { Authorization: 'Bearer ' + t } }); })
@@ -103,7 +114,7 @@
 
   // المجموعات المحمّلة تبقى في الذاكرة حتى التحديث أو الكتابة
   var cache = {};
-  var ADMIN_FEED = ['users', 'devices', 'claims', 'submissions', 'business_edits', 'support_requests', 'review_reports', 'error_logs', 'audit_log', 'trash', 'banned_users', 'figure_requests'];
+  var ADMIN_FEED = ['users', 'devices', 'claims', 'submissions', 'business_edits', 'support_requests', 'review_reports', 'error_logs', 'audit_log', 'trash', 'banned_users', 'figure_requests', 'figure_removals', 'quick_replies', 'stories', 'story_reports', 'staff', 'wa_outreach', 'popup_responses'];
   function load(coll, fresh) {
     if (!fresh && cache[coll]) return cache[coll];
     var path = ADMIN_FEED.indexOf(coll) >= 0 ? '/api/v1/admin/' + coll : '/data-admin/' + coll;
@@ -142,7 +153,7 @@
     setInterval(function () { if (S.rt && Date.now() - last > IDLE) { signOut(); location.reload(); } }, 60000);
   }
 
-  var api = { ERR: ERR, PRIVATE: PRIVATE, privateImage: privateImage, reset: function () { cache = {}; }, h: h, add: add, ar: ar, ms: ms, date: date, safeUrl: safeUrl, errText: errText, S: S, signIn: signIn, signOut: signOut, token: token, call: call, load: load, write: write, newId: newId, NOW: NOW, audit: audit, toast: toast };
+  var api = { put: put, createAccount: createAccount, ERR: ERR, PRIVATE: PRIVATE, privateImage: privateImage, reset: function () { cache = {}; }, h: h, add: add, ar: ar, ms: ms, date: date, safeUrl: safeUrl, errText: errText, S: S, signIn: signIn, signOut: signOut, token: token, call: call, load: load, write: write, newId: newId, NOW: NOW, audit: audit, toast: toast };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.ZA = api;
 })(typeof window !== 'undefined' ? window : this);

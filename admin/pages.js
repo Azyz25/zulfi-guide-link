@@ -724,6 +724,8 @@
               if (!confirm('تحظر «' + name + '» ؟')) return;
               run(b, function () { return Z.write('banned_users', u.id, 'upsert', { at: NOW, by: Z.S.uid, name: name }); }, 'انحظر', 'حظر ' + name);
             }),
+          act('حظر جهازه', 'd', function (b) { if (confirm('تحظر أجهزة «' + name + '» من التطبيق ؟')) run(b, function () { return Z.call('/device-ban', { uid: u.id, banned: true }); }, 'انحظر الجهاز', 'حظر أجهزة ' + name); }),
+          act('رفع حظر الجهاز', 'o', function (b) { run(b, function () { return Z.call('/device-ban', { uid: u.id, banned: false }); }, 'انرفع', 'رفع حظر أجهزة ' + name); }),
           u.phone ? waLink(u.phone) : null)));
       } });
     });
@@ -795,6 +797,7 @@
   ];
 
   var mainEl, side, seq = 0;
+  window.ZAGroup = function (name) { if (!NAV.some(function (g) { return g[0] === name; })) NAV.splice(NAV.length - 1, 0, [name, []]); };
 
   // أقسام لا تُنشر مع الموقع : يعطيها السيرفر لحساب الإدارة بعد الدخول، فلا يقرؤها الزائر
   var asked = false;
@@ -867,6 +870,8 @@
       h('label', null, 'البريد الإلكتروني'), email, h('label', null, 'كلمة السر'), pw,
       btn, err));
   }
+
+  window.ZAUI = { PAGES: PAGES, CATS: CATS, table: table, drawer: drawer, closeDrawer: closeDrawer, run: run, act: act, st: st, details: details, shots: shots, waLink: waLink };
 
   // لا تُعرض اللوحة داخل إطار موقع آخر
   if (window.top !== window.self) { $app.textContent = ''; return; }
