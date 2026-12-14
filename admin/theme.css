@@ -1,0 +1,205 @@
+/* أسلوب تكنيك وهيكله بألوان دليل الزلفي (من admin.css، بلا تغيير). يُحمَّل فوقه ولا يعدّله. */
+:root{--side:256px;--grad:linear-gradient(to left,#8E4B26,#B4673A);--soft-shadow:0 1px 2px rgba(74,42,20,.05),0 12px 32px -20px rgba(120,60,30,.28)}
+body{font-size:15px;line-height:1.75}
+
+/* القائمة : أقسام رئيسية فقط، والصفحات الفرعية تبويبات */
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);transition:grid-template-columns .25s}
+.shell.mini{--side:84px}
+.side{top:0;height:100vh;margin:0;padding:0 12px 14px;display:flex;flex-direction:column;background:#fff;border:0;border-left:1px solid var(--line);border-radius:0;box-shadow:none;overflow-x:hidden}
+.side>h4,.side>a[data-k],.side>.out{display:none}
+.brand{justify-content:center;height:72px;margin:0 -12px 14px;padding:0 16px;border-bottom:1px solid var(--line)}
+.brand img{flex:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.brand:hover img{transform:rotate(-6deg) scale(1.08)}
+.brand .names{flex:1;min-width:0;white-space:nowrap}
+.brand b{display:block;font-size:17px;color:var(--brown);line-height:1.4}
+.brand small{display:block;color:var(--mut);font-size:11.5px;line-height:1.3}
+.nav{display:flex;flex-direction:column;gap:6px;flex:1}
+.nav a,.foot button{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;font-weight:700;text-decoration:none;color:var(--fg);background:none;border:0;cursor:pointer;width:100%;text-align:right;white-space:nowrap;transition:background .2s}
+.nav a svg,.foot button svg{color:var(--mut)}
+.nav a:hover,.foot button:hover{background:var(--soft)}
+.nav a.on,.nav a.on:hover{background:transparent;color:#fff}
+.nav a.on svg{color:#fff}
+.foot{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:4px}
+.foot button.bad,.foot button.bad svg{color:var(--bad)}
+.mini .nav a,.mini .foot button{justify-content:center;padding:12px 0}
+.mini .nav a span,.mini .foot button span,.mini .brand .names{display:none}
+
+main{max-width:1240px;margin:0 auto;width:100%;padding:0 30px 60px}
+.head{position:sticky;top:0;z-index:3;min-height:72px;margin:0 -30px 22px;padding:10px 30px;background:rgba(255,252,248,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.avatar{width:44px;height:44px;border-radius:14px;border:0;background:var(--soft)}
+.avatar svg{width:22px;height:22px}
+.head h1{font-size:24px}
+.head.plain{justify-content:flex-end}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px;margin-bottom:22px;background:#fff;border-radius:18px;box-shadow:var(--soft-shadow);scrollbar-width:none;flex:none}
+.tabs a{flex:none;padding:8px 16px;border-radius:12px;text-decoration:none;color:var(--mut);font-weight:700;font-size:13.5px;white-space:nowrap;transition:background .2s}
+.tabs a:hover{background:var(--soft);color:var(--fg)}
+.tabs a.on,.tabs a.on:hover{background:transparent;color:#fff}
+
+/* الرئيسية */
+.title-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 22px}
+.title-row h2{font-size:30px;font-weight:900;line-height:1.4;letter-spacing:-.01em}
+.title-row p{color:var(--mut);font-weight:500}
+.title-row .state{display:flex;gap:8px;align-items:center;background:#E8F4EC;color:var(--ok);border-radius:10px;padding:6px 14px;font-weight:900;font-size:12px}
+.title-row .state.off{background:var(--badsoft);color:var(--bad)}
+.title-row .state i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.band{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;background:var(--grad);color:#fff;border-radius:32px;padding:24px 30px;margin-bottom:22px;box-shadow:0 18px 36px -20px rgba(142,75,38,.75)}
+.band small{display:block;color:#FFE2BD;font-weight:900;font-size:11.5px;margin-bottom:2px}
+.band h3{font-size:25px;font-weight:900;line-height:1.5}
+.band p{color:#FFE2BD;font-size:13px}
+.band .quick{display:flex;gap:10px;flex-wrap:wrap}
+.band .quick a{background:#fff;color:#8E4B26;border-radius:13px;padding:10px 18px;font-weight:900;text-decoration:none}
+.band .quick a+a{background:rgba(255,255,255,.16);color:#fff}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:22px}
+.tile{position:relative;overflow:hidden;display:block;text-decoration:none;color:var(--fg);background:#fff;border-radius:30px;padding:22px 24px;box-shadow:var(--soft-shadow);transition:transform .2s,box-shadow .2s}
+.tile::before{content:"";position:absolute;left:-28px;top:-28px;width:108px;height:108px;border-radius:50%;background:radial-gradient(circle,rgba(180,103,58,.2),transparent 70%)}
+.tile:hover{transform:translateY(-4px);box-shadow:0 22px 40px -22px rgba(120,60,30,.45)}
+.tile .ico{margin-bottom:14px}
+.tile small{display:block;color:var(--mut);font-weight:700;font-size:12.5px}
+.tile b{display:block;font-size:30px;font-weight:900;line-height:1.5}
+.tile.hot .ico{background:var(--badsoft);color:var(--bad)}
+.duo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:#fff;border-radius:34px;padding:26px 28px;box-shadow:var(--soft-shadow)}
+.panel h3{font-size:17px;font-weight:900;margin-bottom:12px}
+.row-a{display:flex;gap:14px;align-items:center;padding:12px;border-radius:18px;text-decoration:none;color:var(--fg);transition:background .2s}
+.row-a:hover{background:var(--soft)}
+.row-a .ico{width:42px;height:42px;border-radius:14px;flex:none}
+.row-a div{flex:1;min-width:0}
+.row-a b{display:block;font-weight:900;font-size:14px;line-height:1.6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-a span.s{display:block;color:var(--mut);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-a time,.row-a .n{color:var(--mut);font-size:11.5px;white-space:nowrap}
+.row-a .n{font-weight:900;font-size:19px;color:var(--brown)}
+
+/* بقية الصفحات */
+.card,.wa-pane{border:0;border-radius:30px;box-shadow:var(--soft-shadow)}
+.stats a{border:0;border-radius:30px;box-shadow:var(--soft-shadow)}
+.search input,.tools select{border-radius:15px;box-shadow:var(--soft-shadow);border-color:transparent}
+main div:has(>table){background:#fff;border-radius:30px;padding:8px 12px;box-shadow:var(--soft-shadow);overflow-x:auto}
+table{border-spacing:0;border-collapse:collapse}
+th{padding:14px;border-bottom:1px solid var(--line);font-size:12px}
+td,td:first-child,td:last-child{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--soft);border-color:var(--line)}
+.btn{border-radius:13px;transition:filter .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.wa-row{border-radius:20px}
+.veil{backdrop-filter:blur(3px)}
+
+/* ───── الحركة ───── */
+:root{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.45,.64,1)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes from-right{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes from-left{from{opacity:0;transform:translateX(-105%)}to{opacity:1;transform:none}}
+@keyframes to-left{to{opacity:0;transform:translateX(-105%)}}
+@keyframes gone{to{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+@keyframes toast-in{from{opacity:0;transform:translate(50%,24px) scale(.94)}to{opacity:1;transform:translate(50%,0)}}
+@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes pulse{50%{opacity:.35;transform:scale(1.5)}}
+
+.shell{transition:grid-template-columns .35s var(--ease)}
+.side .brand{animation:fade .5s var(--ease) both}
+.nav{position:relative}
+.nav .glide{position:absolute;top:0;right:0;left:0;height:0;border-radius:14px;background:var(--grad);box-shadow:0 12px 24px -14px rgba(142,75,38,.8);transition:transform .45s var(--spring),height .3s var(--ease)}
+.nav a{position:relative;z-index:1;animation:from-right .45s var(--ease) both;transition:color .25s,background .2s,padding .3s var(--ease)}
+.nav a svg,.foot button svg{transition:transform .35s var(--spring),color .25s}
+.nav a:hover svg,.foot button:hover svg{transform:scale(1.18) rotate(-6deg)}
+.nav a span{transition:transform .25s var(--ease)}
+.nav a:hover span{transform:translateX(-4px)}
+.nav a.on svg{animation:pop .4s var(--spring)}
+.mini .mini-btn svg{transform:rotate(180deg)}
+
+.tabs{position:relative}
+.tabs .glide{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:12px;background:var(--p);box-shadow:0 10px 20px -12px rgba(142,75,38,.85)}
+.tabs .glide.go{transition:transform .42s var(--spring),width .3s var(--ease)}
+.tabs a{position:relative;z-index:1;transition:color .25s,background .2s,transform .2s var(--ease)}
+.tabs a:hover{transform:translateY(-1px)}
+.tabs a:active{transform:scale(.95)}
+
+/* كل صفحة وأقسامها تدخل بالتتابع */
+.head .avatar{animation:pop .4s var(--spring) both}
+.head .t{animation:from-right .4s var(--ease) both}
+main>div:last-child>*{animation:up .45s var(--ease) both}
+main>div:last-child>:not(.enter)>*{animation:up .5s var(--ease) both}
+.enter>*,main>div:last-child>.enter>*{animation:up .5s var(--ease) both}
+main>div:last-child>*>:nth-child(2),.enter>:nth-child(2){animation-delay:.07s}
+main>div:last-child>*>:nth-child(3),.enter>:nth-child(3){animation-delay:.14s}
+main>div:last-child>*>:nth-child(4),.enter>:nth-child(4){animation-delay:.21s}
+main>div:last-child>*>:nth-child(n+5),.enter>:nth-child(n+5){animation-delay:.28s}
+.four>*,.stats>*{animation:pop .45s var(--spring) both}
+.four>:nth-child(2),.stats>:nth-child(2){animation-delay:.08s}.four>:nth-child(3),.stats>:nth-child(3){animation-delay:.16s}.four>:nth-child(4),.stats>:nth-child(n+4){animation-delay:.24s}
+tbody tr,.row-a,.card.row,.wa-list.intro .wa-row,.wa-msgs.intro p,.picks>label{animation:up .4s var(--ease) both}
+tbody tr:nth-child(2),.row-a:nth-of-type(2),.wa-list.intro .wa-row:nth-child(2){animation-delay:.04s}
+tbody tr:nth-child(3),.row-a:nth-of-type(3),.wa-list.intro .wa-row:nth-child(3){animation-delay:.08s}
+tbody tr:nth-child(4),.row-a:nth-of-type(4),.wa-list.intro .wa-row:nth-child(4){animation-delay:.12s}
+tbody tr:nth-child(5),.row-a:nth-of-type(5),.wa-list.intro .wa-row:nth-child(5){animation-delay:.16s}
+tbody tr:nth-child(n+6),.row-a:nth-of-type(n+6),.wa-list.intro .wa-row:nth-child(n+6){animation-delay:.2s}
+.wa-pane>*{animation:up .35s var(--ease) both}
+.thumb{animation:pop .35s var(--spring) both}
+
+/* اللوحة المنزلقة ومحتواها */
+.veil{animation:fade .25s ease both}
+.drawer{animation:from-left .42s var(--ease) both}
+.drawer>div:not(.dh)>*{animation:up .4s var(--ease) both;animation-delay:.12s}
+.veil.leaving{animation:gone .22s ease forwards;pointer-events:none}
+.drawer.leaving{animation:to-left .22s ease-in forwards;pointer-events:none}
+.toast{animation:toast-in .35s var(--spring) both}
+
+/* تفاعل */
+.btn{transition:filter .2s,transform .2s var(--spring),box-shadow .25s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px -12px rgba(120,60,30,.45)}
+.btn:active{transform:scale(.94);box-shadow:none}
+.btn:disabled{transform:none;box-shadow:none;opacity:.6}
+input,select,textarea{transition:border-color .2s,box-shadow .25s}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(180,103,58,.18)}
+tbody tr td{transition:background .2s}
+tbody tr td:first-child{transition:background .2s,padding .25s var(--ease)}
+tbody tr:hover td:first-child{padding-inline-start:22px}
+.row-a{transition:background .2s,transform .25s var(--ease)}
+.row-a:hover{transform:translateX(-5px)}
+.tile .ico,.stats .ico{transition:transform .35s var(--spring)}
+.tile:hover .ico,.stats a:hover .ico{transform:scale(1.14) rotate(-7deg)}
+.wa-row{transition:transform .25s var(--ease),border-color .2s,background .2s}
+.wa-row:hover{transform:translateX(-4px)}
+.band{background-size:200% 100%}
+.band .quick a{transition:transform .25s var(--spring)}
+.band .quick a:hover{transform:translateY(-3px)}
+.title-row .state i{animation:pulse 1.8s ease-in-out infinite}
+p.empty.loading{color:transparent;height:150px;border-radius:30px;background:linear-gradient(100deg,#fff 30%,#F8EEE6 50%,#fff 70%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+
+/* الدخول */
+.login{animation:pop .5s var(--spring) both}
+.login>*{animation:up .45s var(--ease) both}
+.login>:nth-child(n+3){animation-delay:.1s}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+
+@media (max-width:1100px){.four{grid-template-columns:1fr 1fr}.duo{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){
+  .shell,.shell.mini{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;right:0;top:0;width:min(272px,84vw);z-index:30;transform:translateX(110%);transition:transform .25s;box-shadow:-20px 0 50px rgba(74,42,20,.22);display:flex}
+  .side{transition:transform .38s cubic-bezier(.22,1,.36,1)}
+  .side.open{transform:none}
+  .side.open .nav a{animation:from-right .4s cubic-bezier(.22,1,.36,1) both}
+  .side .mini-btn{display:none}
+  .btn.menu{display:inline-flex;position:fixed;bottom:16px;right:16px;top:auto;left:auto;z-index:31}
+  main{padding:0 14px 90px}
+  .head{margin:0 -14px 16px;padding:10px 14px}
+  .head .avatar{display:none}
+  .head .t{min-width:0}
+  .title-row h2{font-size:23px}
+  .band{border-radius:24px;padding:20px}
+  .band h3{font-size:19px}
+  .four{gap:10px}
+  .tile{border-radius:22px;padding:14px 16px}
+  .tile b{font-size:24px}
+  .tile .ico{width:40px;height:40px;border-radius:13px;margin-bottom:8px}
+  .panel{border-radius:24px;padding:18px 14px}
+  main div:has(>table){background:none;box-shadow:none;padding:0;border-radius:0;overflow:visible}
+  table,tbody{display:block;width:100%}
+  tbody tr{display:block;background:#fff;border-radius:22px;padding:8px 16px;margin-bottom:10px;box-shadow:var(--soft-shadow)}
+  tbody tr td,tbody tr td:first-child,tbody tr td:last-child{display:block;border:0;padding:5px 0;background:none}
+  tbody tr:hover td{background:none}
+  tbody tr:hover td:first-child{padding-inline-start:0}
+}

@@ -70,7 +70,11 @@
 
   // ───── اللوحة الجانبية ─────
   var drawerEls = null;
-  function closeDrawer() { if (drawerEls) { drawerEls.forEach(function (e) { e.remove(); }); drawerEls = null; } }
+  function closeDrawer() {
+    if (!drawerEls) return;
+    drawerEls.forEach(function (e) { e.classList.add('leaving'); setTimeout(function () { e.remove(); }, 230); });
+    drawerEls = null;
+  }
   function drawer(title, content) {
     closeDrawer();
     var veil = h('div', { class: 'veil', onclick: closeDrawer });
