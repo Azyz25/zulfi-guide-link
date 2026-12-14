@@ -5,6 +5,9 @@
   var ICON = {
     'الرئيسية': '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>',
     'الوارد': '<path d="M4 13h5l1.5 2.5h3L15 13h5M5 5h14l1 8v6H4v-6z"/>',
+    'الدليل': '<path d="M4 9l1.500-5h13L20 9M4 9h16M4 9v11h16V9M9 20v-6h6v6"/>',
+    'المجتمع': '<circle cx="9" cy="8.500" r="3.500"/><path d="M3 19.500a6 6 0 0 1 12 0M16 5.500a3.500 3.500 0 0 1 0 6.500M17.500 14.500a6 6 0 0 1 3.500 5"/>',
+    'واجهة التطبيق': '<rect x="6" y="3" width="12" height="18" rx="2.500"/><path d="M9 7h6M9 11h6"/>',
     'المحتوى': '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
     'التواصل': '<path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z"/>',
     'قراء الزلفي': '<path d="M5 5a3 3 0 0 1 3-2h11v16H8a3 3 0 0 0-3 2z"/><path d="M9 8h6M9 12h4"/>',
@@ -13,6 +16,11 @@
     mini: '<path d="M9 5l7 7-7 7"/>',
   };
   function svg(d) { var s = document.createElement('span'); s.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; return s.firstChild; }
+  var SPLIT = [
+    ['الدليل', ['businesses', 'landmarks', 'figures', 'associations', 'couriers', 'sections', 'services']],
+    ['المجتمع', ['events', 'matches', 'questions', 'ads', 'coffee', 'memories', 'rashed']],
+    ['واجهة التطبيق', ['banners', 'highlights']],
+  ];
   var last = {}, tabPos = {}, mini = false;
 
   // ───── الرئيسية ─────
@@ -62,7 +70,7 @@
         h('div', { class: 'band' }, h('div', null, h('small', null, 'ينتظرك الآن'), h('h3', null, total ? ar(total) + ' طلب يحتاج قرارك' : 'ما فيه شي ينتظرك'), h('p', null, unread ? ar(unread) + ' رسالة واتساب ما انقرأت' : 'كل رسائل الواتساب مقروءة')),
           h('div', { class: 'quick' }, h('a', { href: '#wa' }, 'افتح الواتساب'), h('a', { href: '#businesses' }, 'المحلات'), h('a', { href: '#notify' }, 'إرسال إشعار'))),
         h('div', { class: 'four' },
-          tile('businesses', ICON['المحتوى'], 'محل منشور', live.length),
+          tile('businesses', ICON['الدليل'], 'محل منشور', live.length),
           tile('hours', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 'بلا أوقات دوام', noHours, true),
           tile('users', '<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500a7.500 7.500 0 0 1 15 0"/>', 'حساب مسجّل', d.users.length),
           tile('wa', ICON['التواصل'], 'رسالة غير مقروءة', unread, true)),
@@ -83,6 +91,16 @@
       if (el.tagName === 'H4') { cur = { name: el.textContent, pages: [] }; out.push(cur); }
       else if (cur && el.tagName === 'A' && el.hasAttribute('data-k')) cur.pages.push([el.getAttribute('data-k'), el.textContent]);
     });
+    // «المحتوى» كبير، فيتوزّع على أقسام مستقلة. أي صفحة غير مذكورة تبقى في أولها.
+    var at = out.map(function (g) { return g.name; }).indexOf('المحتوى');
+    if (at >= 0) {
+      var parts = SPLIT.map(function (x) { return { name: x[0], pages: [] }; });
+      out[at].pages.forEach(function (p) {
+        var i = SPLIT.map(function (x) { return x[1].indexOf(p[0]) >= 0; }).indexOf(true);
+        parts[i < 0 ? 0 : i].pages.push(p);
+      });
+      Array.prototype.splice.apply(out, [at, 1].concat(parts.filter(function (g) { return g.pages.length; })));
+    }
     return out;
   }
   function dress() {
